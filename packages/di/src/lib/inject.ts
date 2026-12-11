@@ -9,8 +9,28 @@ export type Injected<T> = () => T;
  */
 export function inject<T>(
   token: InjectionToken<T>,
-  opts?: { singleton?: boolean; ignoreParent?: boolean },
-): Injected<T> {
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    singleton?: boolean | undefined;
+    optional?: false | undefined;
+  },
+): Injected<T>;
+export function inject<T>(
+  token: InjectionToken<T>,
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    singleton?: boolean | undefined;
+    optional?: boolean | undefined;
+  },
+): Injected<T | null>;
+export function inject<T>(
+  token: InjectionToken<T>,
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    singleton?: boolean | undefined;
+    optional?: boolean | undefined;
+  },
+): Injected<T | null> {
   return internalInject((i) => i.inject(token, opts));
 }
 

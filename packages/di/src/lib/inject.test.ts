@@ -152,3 +152,17 @@ it("should create non-singleton instances using create helper", () => {
 
   assert.notEqual(instance.hello(), instance.hello());
 });
+
+it("should allow an optional injection", () => {
+  const OPTIONAL_TOKEN = new StaticToken<string>("optional_token");
+
+  @injectable()
+  class HelloWorld {
+    hello = inject(OPTIONAL_TOKEN, { optional: true });
+  }
+
+  const injector = new Injector();
+  const instance = injector.inject(HelloWorld);
+
+  assert.equal(instance.hello(), null);
+});
