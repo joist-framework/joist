@@ -55,6 +55,12 @@
     "typescript": "7.0.2",
     "wireit": "^0.15.0"
   },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "css-what": "8.1.0",
+    "ws": "8.23.0"
+  },
   "lint-staged": {
     "*.{js,css,md,html}": "prettier --write"
   },
