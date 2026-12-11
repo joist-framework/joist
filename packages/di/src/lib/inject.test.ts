@@ -166,3 +166,17 @@ it("should allow an optional injection", () => {
 
   assert.equal(instance.hello(), null);
 });
+
+it("should allow an optional creation", () => {
+  const OPTIONAL_TOKEN = new StaticToken<string>("optional_token");
+
+  @injectable()
+  class HelloWorld {
+    hello = create(OPTIONAL_TOKEN, { optional: true });
+  }
+
+  const injector = new Injector();
+  const instance = injector.inject(HelloWorld);
+
+  assert.equal(instance.hello(), null);
+});

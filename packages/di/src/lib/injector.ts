@@ -57,8 +57,28 @@ export class Injector {
     return this.#injectAll(token, opts, []);
   }
 
-  create<T>(token: InjectionToken<T>, opts?: { ignoreParent?: boolean }): T {
-    return this.inject<T>(token, { ignoreParent: opts?.ignoreParent, singleton: false });
+  create<T>(
+    token: InjectionToken<T>,
+    opts?: {
+      ignoreParent?: boolean | undefined;
+      optional?: false | undefined;
+    },
+  ): T;
+  create<T>(
+    token: InjectionToken<T>,
+    opts?: {
+      ignoreParent?: boolean | undefined;
+      optional?: boolean | undefined;
+    },
+  ): T | null;
+  create<T>(
+    token: InjectionToken<T>,
+    opts?: {
+      ignoreParent?: boolean | undefined;
+      optional?: boolean | undefined;
+    },
+  ): T | null {
+    return this.inject<T>(token, { ...opts, singleton: false });
   }
 
   // resolves and returns an instance of the requested service

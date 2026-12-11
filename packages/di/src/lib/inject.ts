@@ -40,8 +40,25 @@ export function inject<T>(
  */
 export function create<T>(
   token: InjectionToken<T>,
-  opts?: { ignoreParent?: boolean },
-): Injected<T> {
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    optional?: false | undefined;
+  },
+): Injected<T>;
+export function create<T>(
+  token: InjectionToken<T>,
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    optional?: boolean | undefined;
+  },
+): Injected<T | null>;
+export function create<T>(
+  token: InjectionToken<T>,
+  opts?: {
+    ignoreParent?: boolean | undefined;
+    optional?: boolean | undefined;
+  },
+): Injected<T | null> {
   return internalInject((i) => i.create(token, opts));
 }
 
