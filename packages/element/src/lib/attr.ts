@@ -26,7 +26,9 @@ export function attr<This extends HTMLElement>(opts?: AttrOpts) {
 
     return {
       init(value: unknown) {
-        const targetType = opts?.type ?? (typeof value === "boolean" ? Boolean : typeof value === "number" ? Number : String);
+        const targetType =
+          opts?.type ??
+          (typeof value === "boolean" ? Boolean : typeof value === "number" ? Number : String);
 
         const attrValue = this.getAttribute(attrName);
 
@@ -50,7 +52,7 @@ export function attr<This extends HTMLElement>(opts?: AttrOpts) {
             if (!this.hasAttribute(attrName)) {
               this.setAttribute(attrName, "");
             }
-          } else if (value === false) {
+          } else if (value === false || value === null || value === undefined) {
             if (this.hasAttribute(attrName)) {
               this.removeAttribute(attrName);
             }

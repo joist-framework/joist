@@ -178,6 +178,61 @@ describe("computed decorator", () => {
     assert.equal(instance.fullName, "John Doe");
   });
 
+  it("computed properties should retain their value across multiple reads before dependencies change", () => {
+    class TestClass {
+      @observe()
+      accessor firstName = "John";
+
+      @observe()
+      accessor lastName = "Doe";
+
+      @observe({
+        compute: (i) => `${i.firstName} ${i.lastName}`,
+      })
+      accessor fullName = "";
+    }
+
+    const instance = new TestClass();
+    // First read
+    assert.equal(instance.fullName, "John Doe");
+    // Second read without dependency updates
+    assert.equal(instance.fullName, "John Doe");
+    // Third read
+    assert.equal(instance.fullName, "John Doe");
+  });
+
+  it("should recover scheduler when an effect throws an error", async () => {
+    let shouldThrow = true;
+    let effectRanCount = 0;
+
+    class ResilientCounter {
+      @observe() accessor count = 0;
+
+      @effect()
+      onCountChange() {
+        effectRanCount++;
+        if (shouldThrow) {
+          throw new Error("Deliberate error in effect");
+        }
+      }
+    }
+
+    const counter = new ResilientCounter();
+
+    // Trigger first update that throws
+    counter.count = 1;
+    await Promise.resolve();
+
+    assert.equal(effectRanCount, 1);
+
+    // Turn off throwing and trigger second update; scheduler must still run
+    shouldThrow = false;
+    counter.count = 2;
+    await Promise.resolve();
+
+    assert.equal(effectRanCount, 2);
+  });
+
   it("should preserve the initial oldValue when multiple synchronous changes are batched (BUG PROOF)", () => {
     return new Promise<void>((resolve) => {
       class Counter {

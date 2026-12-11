@@ -10,7 +10,6 @@ import {
   type ProviderFactory,
 } from "./provider.js";
 import { ProviderStore } from "./provider-store.js";
-import { injectableEl } from "./dom/injectable-el.js";
 
 export interface InjectorOpts {
   name?: string | undefined;
@@ -122,10 +121,12 @@ export class Injector {
       }
     }
 
-    const [provider] = this.providers.get(token);
+    if (this.providers.has(token)) {
+      const [provider] = this.providers.get(token);
 
-    if (provider) {
-      return this.#resolveProvider<T>(token, provider, opts);
+      if (provider) {
+        return this.#resolveProvider<T>(token, provider, opts);
+      }
     }
 
     if (this.parent && opts?.ignoreParent !== true) {

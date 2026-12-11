@@ -1,4 +1,5 @@
-import { assert } from "chai";
+import { it } from "node:test";
+import assert from "node:assert";
 
 import { Applicator } from "./applicator.js";
 import { NoopTemplateCache } from "./template-cache.js";
@@ -14,10 +15,7 @@ it("should apply declarative shadow dom to specified elements", async () => {
     }
   }
 
-  const applicator = new Applicator(
-    new NoopTemplateCache(),
-    new MockTemplateLoader(),
-  );
+  const applicator = new Applicator(new NoopTemplateCache(), new MockTemplateLoader());
 
   const document = /*html*/ `
     <html>
@@ -31,11 +29,7 @@ it("should apply declarative shadow dom to specified elements", async () => {
     </html>
   `;
 
-  const res = await applicator.apply(document, [
-    "mock-header",
-    "mock-content",
-    "mock-footer",
-  ]);
+  const res = await applicator.apply(document, ["mock-header", "mock-content", "mock-footer"]);
 
   assert.equal(
     trim(res),
@@ -89,18 +83,11 @@ it("should apply declarative shadow dom recursively", async () => {
     }
   }
 
-  const applicator = new Applicator(
-    new NoopTemplateCache(),
-    new MockTemplateLoader(),
-  );
+  const applicator = new Applicator(new NoopTemplateCache(), new MockTemplateLoader());
 
   const document = "<mock-foo></mock-foo>";
 
-  const res = await applicator.apply(document, [
-    "mock-foo",
-    "mock-bar",
-    "mock-baz",
-  ]);
+  const res = await applicator.apply(document, ["mock-foo", "mock-bar", "mock-baz"]);
 
   assert.equal(
     trim(res),

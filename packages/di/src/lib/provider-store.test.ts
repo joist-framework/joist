@@ -49,6 +49,19 @@ describe("ProviderStore", () => {
     assert.deepEqual(store.get(token), [{ value: "bar" }]);
   });
 
+  it("has should return true if token is defined in store and false otherwise", () => {
+    const store = new ProviderStore();
+    const token = new StaticToken<string>("test");
+    const unprovided = new StaticToken<string>("unprovided");
+
+    assert.isFalse(store.has(token));
+    assert.isFalse(store.has(unprovided));
+
+    store.set(token, { value: "foo" });
+    assert.isTrue(store.has(token));
+    assert.isFalse(store.has(unprovided));
+  });
+
   it("append should add provider definitions and return the store instance (fluent API)", () => {
     const store = new ProviderStore();
     const token = new StaticToken<string>("test");

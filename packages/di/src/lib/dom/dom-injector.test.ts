@@ -104,3 +104,25 @@ it("should apply parent to child", (done) => {
   child.remove();
   injector.detach();
 });
+
+it("should clean up element injector property, parent, and allow reattachment on detach", () => {
+  const injector = new DOMInjector();
+  const el = document.createElement("div");
+
+  injector.attach(el);
+  assert.isTrue(injector.isAttached);
+  assert.equal(readInjector(el), injector);
+
+  injector.detach();
+  assert.isFalse(injector.isAttached);
+  assert.isNull(readInjector(el));
+  assert.isUndefined(injector.parent);
+
+  // Should allow reattaching after detach
+  const el2 = document.createElement("div");
+  injector.attach(el2);
+  assert.isTrue(injector.isAttached);
+  assert.equal(readInjector(el2), injector);
+
+  injector.detach();
+});

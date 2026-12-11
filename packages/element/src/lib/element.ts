@@ -1,11 +1,9 @@
-import { injectable, injected, type InjectableOpts } from "@joist/di";
+import { injectable, type InjectableOpts } from "@joist/di";
 
 import { define } from "./define.js";
 import type { DefineOpts } from "./define.js";
 import { type AttrMetadata, metadataStore } from "./metadata.js";
 import type { ShadowResult } from "./result.js";
-
-const IsInjected: unique symbol = Symbol("isInjected");
 
 export interface ElementOpts extends Partial<DefineOpts>, Omit<InjectableOpts, "name"> {
   shadowDom?: ShadowResult[];

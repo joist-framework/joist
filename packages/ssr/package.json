@@ -17,13 +17,13 @@
   "description": "server side render shadow dom (Declarative Shadow DOM)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deebloo/joist.git"
+    "url": "git+https://github.com/joist-framework/joist.git"
   },
   "keywords": [],
   "author": "deebloo",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/deebloo/joist/issues"
+    "url": "https://github.com/joist-framework/joist/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -46,7 +46,7 @@
       ]
     },
     "test": {
-      "command": "mocha target/**/*.test.js",
+      "command": "node --test 'target/**/*.test.js'",
       "files": [
         "target/**"
       ],

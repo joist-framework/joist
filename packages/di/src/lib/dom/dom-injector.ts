@@ -50,10 +50,16 @@ export class DOMInjector extends Injector {
   }
 
   detach(): void {
-    if (this.#controller) {
-      this.#controller.abort();
+    if (this.#element) {
+      Reflect.deleteProperty(this.#element, INJECTOR);
+      this.#element = null;
     }
 
-    this.#element = null;
+    if (this.#controller) {
+      this.#controller.abort();
+      this.#controller = null;
+    }
+
+    this.parent = undefined;
   }
 }

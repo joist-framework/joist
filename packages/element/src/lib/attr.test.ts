@@ -298,3 +298,36 @@ it("should respect explicit type option during element initialization", async ()
 
   container.remove();
 });
+
+it("should remove attribute when accessor is set to null or undefined", async () => {
+  @element({
+    tagName: "attr-test-remove-null-undefined",
+  })
+  class MyElement extends HTMLElement {
+    @attr()
+    accessor titleProp: string | null | undefined = "initial";
+
+    @attr()
+    accessor count: number | null | undefined = 10;
+  }
+
+  const el = new MyElement();
+  document.body.append(el);
+
+  expect(el.getAttribute("titleprop")).to.equal("initial");
+  expect(el.getAttribute("count")).to.equal("10");
+
+  el.titleProp = null;
+  expect(el.hasAttribute("titleprop")).to.be.false;
+
+  el.titleProp = "updated";
+  expect(el.getAttribute("titleprop")).to.equal("updated");
+
+  el.titleProp = undefined;
+  expect(el.hasAttribute("titleprop")).to.be.false;
+
+  el.count = null;
+  expect(el.hasAttribute("count")).to.be.false;
+
+  el.remove();
+});

@@ -177,3 +177,34 @@ it("should not add event listeners multiple times when element is moved", () => 
   container1.remove();
   container2.remove();
 });
+
+it("should support event delegation with string selector for dynamic elements without throwing", () => {
+  let clickedTarget: string | null = null;
+
+  @element({
+    tagName: "listener-delegate",
+    shadowDom: [],
+  })
+  class MyElement extends HTMLElement {
+    @listen("click", ".dynamic-btn")
+    onDynamicClick(e: Event) {
+      const target = (e.composedPath ? e.composedPath()[0] : e.target) as HTMLElement;
+      clickedTarget = target.id;
+    }
+  }
+
+  const el = new MyElement();
+  // el connects before .dynamic-btn exists - should NOT throw!
+  document.body.append(el);
+
+  // Now dynamically add child to shadowRoot
+  const btn = document.createElement("button");
+  btn.className = "dynamic-btn";
+  btn.id = "btn-1";
+  el.shadowRoot?.append(btn);
+
+  btn.dispatchEvent(new Event("click", { bubbles: true, composed: true }));
+  assert.equal(clickedTarget, "btn-1");
+
+  el.remove();
+});

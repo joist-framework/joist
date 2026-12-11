@@ -107,5 +107,30 @@ describe("tags", () => {
       assert.equal(shadow.adoptedStyleSheets[0]!.cssRules[0]!.cssText, "div { color: red; }");
       assert.equal(shadow.adoptedStyleSheets[1]!.cssRules[0]!.cssText, "span { color: blue; }");
     });
+
+    it("should interpolate expressions in css", () => {
+      const color = "green";
+      const result = css`
+        div {
+          color: ${color};
+        }
+      `;
+      const element = document.createElement("div");
+      const shadow = element.attachShadow({ mode: "open" });
+      result.apply(element);
+
+      assert.equal(shadow.adoptedStyleSheets[0]!.cssRules[0]!.cssText, "div { color: green; }");
+    });
+  });
+
+  describe("interpolation", () => {
+    it("should interpolate expressions in html", () => {
+      const name = "World";
+      const count = 42;
+      const result = html`<div>Hello ${name}, count: ${count}</div>`;
+      const node = result.createNode();
+
+      assert.equal(node.textContent, "Hello World, count: 42");
+    });
   });
 });

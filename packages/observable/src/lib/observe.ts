@@ -7,7 +7,7 @@ export interface ObserveOpts<This, Value> {
 }
 
 export function observe<This extends object, Value>(opts: ObserveOpts<This, Value> = {}) {
-  return function observeDecorato(
+  return function observeDecorator(
     base: ClassAccessorDecoratorTarget<This, Value>,
     ctx: ClassAccessorDecoratorContext<This, Value>,
   ): ClassAccessorDecoratorResult<This, Value> {
@@ -50,7 +50,10 @@ export function observe<This extends object, Value>(opts: ObserveOpts<This, Valu
           if (!instanceMeta.initialized.has(ctx.name)) {
             instanceMeta.initialized.add(ctx.name);
 
-            return compute(this);
+            const val = compute(this);
+            base.set.call(this, val);
+
+            return val;
           }
         }
 
@@ -63,16 +66,18 @@ export function observe<This extends object, Value>(opts: ObserveOpts<This, Valu
         if (newValue !== oldValue) {
           if (instanceMeta.scheduler === null) {
             instanceMeta.scheduler = Promise.resolve().then(() => {
-              for (const effect of observableMeta.effects) {
-                effect.call(this, instanceMeta.changes);
-              }
+              try {
+                for (const effect of observableMeta.effects) {
+                  effect.call(this, instanceMeta.changes);
+                }
 
-              for (const binding of instanceMeta.bindings) {
-                binding.call(this, instanceMeta.changes);
+                for (const binding of instanceMeta.bindings) {
+                  binding.call(this, instanceMeta.changes);
+                }
+              } finally {
+                instanceMeta.scheduler = null;
+                instanceMeta.changes.clear();
               }
-
-              instanceMeta.scheduler = null;
-              instanceMeta.changes.clear();
             });
           }
 

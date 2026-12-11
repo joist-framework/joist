@@ -1,4 +1,5 @@
-import { assert } from "chai";
+import { it } from "node:test";
+import assert from "node:assert";
 
 import { NoopTemplateCache, TemplateCache } from "./template-cache.js";
 

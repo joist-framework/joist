@@ -17,6 +17,10 @@ export class ProviderStore {
     return this;
   }
 
+  has(key: InjectionToken<any>): boolean {
+    return this.#providers.has(key);
+  }
+
   append(key: InjectionToken<any>, value: ProviderDef<any>): this {
     const providers = this.get(key);
     providers.push(value);

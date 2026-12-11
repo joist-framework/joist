@@ -11,15 +11,34 @@ export function listen<This extends HTMLElement>(
     const metadata = metadataStore.read<This>(ctx.metadata);
 
     let selectorInternal: ListenerSelector<This> = (el) => el.shadowRoot ?? el;
+    let callbackInternal: (e: any) => void = value;
 
     if (selector) {
       if (typeof selector === "string") {
-        selectorInternal = (el: This) => {
-          if (el.shadowRoot) {
-            return el.shadowRoot.querySelector(selector);
+        selectorInternal = (el: This) => el.shadowRoot ?? el;
+
+        callbackInternal = function (this: This, e: any) {
+          const path = e.composedPath ? e.composedPath() : [];
+          let match: Element | null = null;
+
+          for (const item of path) {
+            if (item instanceof Element && item.matches(selector)) {
+              match = item;
+              break;
+            }
+
+            if (item === this || (this.shadowRoot && item === this.shadowRoot)) {
+              break;
+            }
           }
 
-          return el.querySelector(selector);
+          if (!match && e.target instanceof Element) {
+            match = e.target.closest(selector);
+          }
+
+          if (match) {
+            value.call(this, e);
+          }
         };
       } else {
         selectorInternal = selector;
@@ -28,7 +47,7 @@ export function listen<This extends HTMLElement>(
 
     metadata.listeners.push({
       event,
-      cb: value,
+      cb: callbackInternal,
       selector: selectorInternal,
     });
   };
