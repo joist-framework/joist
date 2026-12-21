@@ -57,7 +57,7 @@
   },
   "overrides": {
     "glob": "15.0.5",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.20",
     "css-what": "8.1.0",
     "ws": "8.23.3"
   },
